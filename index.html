@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>
+  // Servida en /about sin barra final, las rutas relativas apuntarían a la raíz del juego.
+  if (location.pathname.endsWith('/about')) location.replace(location.pathname + '/' + location.search + location.hash);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOOMNIMAL — Sobrevive al ejército animal</title>
+<meta name="description" content="Shooter en primera persona por rondas contra animales soldado, con modo cooperativo y realidad virtual.">
+<style>
+  @font-face { font-family: Pirata; src: url(assets/PirataOne-Regular.ttf); font-display: swap; }
+  @font-face { font-family: Oswald; src: url(assets/Oswald-VariableFont_wght.ttf); font-display: swap; }
+  :root { --bg: #120403; --panel: #1f0a07; --line: #5a1c10; --text: #f3e6d4; --soft: #c9ac98; --fire: #ff5a1f; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 300 1.06rem/1.65 Oswald, system-ui, sans-serif; }
+  main, header, footer { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  header { text-align: center; padding-top: 40px; }
+  header img { width: min(720px, 100%); height: auto; }
+  h2 { font: 400 clamp(1.9rem, 5vw, 2.7rem)/1.1 Pirata, serif; margin: 64px 0 16px; border-bottom: 3px solid var(--fire); padding-bottom: 6px; }
+  h3 { font-weight: 600; margin: 0 0 4px; color: var(--fire); font-size: 1.15rem; }
+  p { margin: 0 0 14px; max-width: 70ch; }
+  video { display: block; width: 100%; aspect-ratio: 16/9; background: #000; border: 3px solid var(--line); margin-top: 24px; }
+  .play { display: inline-block; margin-top: 24px; padding: 8px 36px; font: 400 1.7rem Pirata, serif; text-decoration: none;
+    color: #1a0502; background: var(--fire); border: 3px solid var(--text); }
+  .play:hover, .play:focus-visible { background: var(--text); }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  figure, .card { margin: 0; background: var(--panel); border: 1px solid var(--line); }
+  .card { padding: 16px 18px; }
+  .card p { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 10px 14px; color: var(--soft); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); }
+  th { color: var(--fire); font-weight: 600; }
+  a { color: var(--fire); }
+  footer { color: var(--soft); font-size: .9rem; padding-top: 48px; padding-bottom: 48px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/logo.png" alt="DOOMNIMAL" width="1200" height="300">
+  <p style="margin:0 auto">Un shooter en primera persona por rondas contra un ejército de animales soldado. Empieza como un día tierno en la granja.</p>
+  <video controls preload="metadata" poster="assets/poster.jpg" playsinline>
+    <source src="assets/trailer.mp4" type="video/mp4">
+    <a href="assets/trailer.mp4">Descargar el tráiler</a>
+  </video>
+  <a class="play" href="https://doomnimal.bryanmq.com">Jugar en el navegador</a>
+</header>
+
+<main>
+  <h2>De qué trata</h2>
+  <p>Primero cuidas a los animales de la granja: recoges manzanas y les das de comer. Luego todo cambia, y esos amiguitos vuelven armados. Capibaras, vacas, cerdos, conejos, ardillas y cebras atacan en oleadas cada vez más grandes y resistentes. La cebra es un homenaje a las cebras educadoras viales de La Paz.</p>
+  <p>Las rondas son infinitas. La partida termina cuando mueres, y la ronda alcanzada es tu marca. Rematar de cerca a un enemigo debilitado te cura, así que conviene avanzar.</p>
+  <div class="grid">
+    <figure><img src="assets/granja.jpg" alt="Vista en primera persona de la granja con un animal sobre una loma" loading="lazy"><figcaption>La granja: la calma antes de todo.</figcaption></figure>
+    <figure><img src="assets/horda.jpg" alt="Enemigos avanzando por una ciudadela al atardecer" loading="lazy"><figcaption>La horda en la arena.</figcaption></figure>
+    <figure><img src="assets/fuego.jpg" alt="Lanzallamas disparando contra un grupo de enemigos" loading="lazy"><figcaption>El lanzallamas, desde la ronda 3.</figcaption></figure>
+    <figure><img src="assets/remate.jpg" alt="Primer plano de un remate contra una vaca soldado" loading="lazy"><figcaption>Remates cuerpo a cuerpo.</figcaption></figure>
+    <figure><img src="assets/bestia.jpg" alt="Garras del modo bestia atacando a un enemigo" loading="lazy"><figcaption>Modo bestia.</figcaption></figure>
+    <figure><img src="assets/jefe.jpg" alt="Una cebra gigante con chaleco frente a la ciudadela" loading="lazy"><figcaption>MEGACEBRA, el primer jefe gigante.</figcaption></figure>
+  </div>
+
+  <h2>Progresión</h2>
+  <div class="grid">
+    <div class="card"><h3>Entre rondas</h3><p>Eliges una mejora: más daño o más resistencia. No tienen tope.</p></div>
+    <div class="card"><h3>Ronda 3</h3><p>Lanzallamas y blindaje. Los enemigos quemados sueltan fragmentos de armadura.</p></div>
+    <div class="card"><h3>Ronda 6</h3><p>Modo bestia: 12 segundos de garras sin perder vida, con 60 segundos de recarga.</p></div>
+    <div class="card"><h3>Ronda 10 y cada 5</h3><p>Un jefe gigante: cebra, vaca, cerdo, conejo, ardilla y capibara, cada uno más duro.</p></div>
+  </div>
+
+  <h2>Cinco ciudadelas</h2>
+  <p>El escenario cambia entre rondas: murallas, torres, desniveles, huecos sobre el vacío y anclas para columpiarte con el gancho.</p>
+  <div class="grid">
+    <figure><img src="assets/ciudadela1.jpg" alt="Ciudadela 1 vista desde arriba" loading="lazy"></figure>
+    <figure><img src="assets/ciudadela2.jpg" alt="Ciudadela 2 vista desde arriba" loading="lazy"></figure>
+    <figure><img src="assets/ciudadela3.jpg" alt="Ciudadela 3 vista desde arriba" loading="lazy"></figure>
+    <figure><img src="assets/ciudadela4.jpg" alt="Ciudadela 4 vista desde arriba" loading="lazy"></figure>
+    <figure><img src="assets/ciudadela5.jpg" alt="Ciudadela 5 vista desde arriba" loading="lazy"></figure>
+  </div>
+
+  <h2>Formas de jugar</h2>
+  <div class="grid">
+    <div class="card"><h3>En solitario</h3><p>Fácil, Normal o directo al jefe.</p></div>
+    <div class="card"><h3>Cooperativo online</h3><p>Hasta 4 jugadores en salas públicas o con contraseña.</p></div>
+    <div class="card"><h3>Realidad virtual</h3><p>En solitario, con Meta Quest desde su navegador o desde un PC con Quest Link.</p></div>
+  </div>
+  <figure style="margin-top:16px"><img src="assets/vr.jpg" alt="Vista estereoscópica del juego en realidad virtual, con el arma en la mano" loading="lazy"><figcaption>En VR apuntas con tu propia mano (captura con visor emulado).</figcaption></figure>
+
+  <h2>Controles</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Acción</th><th>Teclado y ratón</th><th>Mandos VR</th></tr></thead>
+      <tbody>
+        <tr><td>Moverse / mirar</td><td>W A S D / ratón</td><td>Stick izq. / cabeza y stick der.</td></tr>
+        <tr><td>Disparar / recargar</td><td>Clic izquierdo / R</td><td>Gatillo der. / A</td></tr>
+        <tr><td>Saltar / dash</td><td>Espacio / Shift</td><td>B / grip izq.</td></tr>
+        <tr><td>Gancho</td><td>Clic derecho</td><td>Grip der.</td></tr>
+        <tr><td>Bomba</td><td>E (mantener y soltar)</td><td>Gatillo izq.</td></tr>
+        <tr><td>Golpe y remate</td><td>V</td><td>X</td></tr>
+        <tr><td>Jeringa</td><td>F</td><td>Y</td></tr>
+        <tr><td>Armas</td><td>1, 2, 3 o rueda</td><td>Clic del stick der.</td></tr>
+        <tr><td>Modo bestia</td><td>Q</td><td>Levantar las dos manos</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Cómo está hecho</h2>
+  <p>Unity 6 con URP y el nuevo Input System. La realidad virtual usa XR Interaction Toolkit, OpenXR y WebXR. El cooperativo usa Mirror, con un jugador como anfitrión y un servidor que solo reenvía datos. Los modelos y animaciones se preparan en Blender.</p>
+</main>
+
+<footer>
+  <p>Hecho en La Paz, Bolivia.</p>
+  <p>Créditos: <a href="https://kenney.nl">Castle Kit de Kenney</a> (CC0). Maullidos «Cat SFX» de Macro en <a href="https://opengameart.org/content/cat-sfx">OpenGameArt</a> (CC-BY 3.0). Tipografías Pirata One y Oswald (SIL OFL).</p>
+</footer>
+</body>
+</html>
